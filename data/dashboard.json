@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08 14:31 UTC",
+ "generated": "2026-12-08 16:27 UTC",
  "profile": {
   "name": "Dr. Pathmanaban Pugazhendi",
   "orcid": "0000-0002-0371-2586",
@@ -507,7 +507,7 @@
    "journal": "Journal of the Science of Food and Agriculture",
    "publisher": "Wiley",
    "quartile": "Q1",
-   "impact_factor": "4.0",
+   "impact_factor": "4",
    "indexing": "SCIE; Scopus",
    "citations": 20,
    "citations_by_year": {
@@ -682,7 +682,7 @@
    "journal": "International Journal of Vehicle Structures and Systems",
    "publisher": "MechAero Foundation",
    "quartile": "Q4",
-   "impact_factor": "1.0",
+   "impact_factor": "1",
    "indexing": "Scopus",
    "citations": 11,
    "citations_by_year": {
@@ -840,7 +840,7 @@
    "journal": "International Journal of Advances in Applied Sciences",
    "publisher": "IAES",
    "quartile": "Q4",
-   "impact_factor": "1.0",
+   "impact_factor": "1",
    "indexing": "Scopus",
    "citations": 5,
    "citations_by_year": {

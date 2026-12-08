@@ -1,0 +1,5 @@
+{
+  "_note": "Published-to-web CSV links of the My Performance Google Sheet. Only these two tabs are published. Read every night by .github/workflows/update.yml.",
+  "performance_csv_url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSdkLWefRJkf4YFzt8y8Snbb7XX69LWWWuVolTxolBH8ptq1_UCoD5AuPXy--cXmZpY756VV80mhsXm/pub?gid=0&single=true&output=csv",
+  "publications_csv_url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSdkLWefRJkf4YFzt8y8Snbb7XX69LWWWuVolTxolBH8ptq1_UCoD5AuPXy--cXmZpY756VV80mhsXm/pub?gid=318821051&single=true&output=csv"
+}

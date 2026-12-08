@@ -23,8 +23,8 @@ One-time setup:
 1. In the Google Sheet: **File → Share → Publish to web**. Under *Link*, choose the **Performance** tab and
    **Comma-separated values (.csv)**, tick *Automatically republish when changes are made*, click **Publish**, copy the URL.
    Repeat for the **Publication details** tab. Never publish the *Personal docs scan* tab or the entire document.
-2. In this repository: **Settings → Secrets and variables → Actions → Variables → New repository variable**.
-   Add `PERFORMANCE_CSV_URL` and `PUBLICATIONS_CSV_URL` with the two URLs.
+2. Put the two URLs in `data/sources.json` (already done). Repository variables `PERFORMANCE_CSV_URL` /
+   `PUBLICATIONS_CSV_URL`, if you ever set them, take priority over that file.
 3. **Actions → Update research data → Run workflow** to test.
 
 From then on, add rows to the sheet as usual; the site picks them up overnight (or straight away with *Run workflow*).

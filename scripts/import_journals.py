@@ -117,6 +117,12 @@ def main(src):
 if __name__ == "__main__":
     src = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PUBLICATIONS_CSV_URL", "").strip()
     if not src:
+        import json
+        cfg = os.path.join(ROOT, "data", "sources.json")
+        if os.path.exists(cfg):
+            with open(cfg, encoding="utf-8") as f:
+                src = json.load(f).get("publications_csv_url", "").strip()
+    if not src:
         print("No PUBLICATIONS_CSV_URL set; keeping existing data/journals.csv.")
         sys.exit(0)
     main(src)

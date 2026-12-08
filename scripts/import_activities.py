@@ -94,6 +94,12 @@ def parse_date(v):
     if m:
         d = dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
         return d.isoformat(), d.year, d.strftime("%d %b %Y")
+    for fmt in ("%d-%b-%y", "%d-%b-%Y", "%d %b %Y", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y", "%d/%m/%y", "%d.%m.%y", "%d %B %Y", "%B %d, %Y", "%d-%B-%Y", "%d%B%Y", "%d-%B-%y", "%B %Y", "%b %Y"):
+        try:
+            d = dt.datetime.strptime(s, fmt).date()
+            return d.isoformat(), d.year, d.strftime("%d %b %Y")
+        except ValueError:
+            pass
     if not s or re.fullmatch(r"\d+(\.0)?", s) and len(s.split(".")[0]) > 4:  # stray number (e.g. member id)
         return "", None, ""
     y = re.findall(r"(20\d\d)", s)
@@ -228,6 +234,11 @@ def main(src):
 
 if __name__ == "__main__":
     src = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PERFORMANCE_CSV_URL", "").strip()
+    if not src:
+        cfg = os.path.join(DATA, "sources.json")
+        if os.path.exists(cfg):
+            with open(cfg, encoding="utf-8") as f:
+                src = json.load(f).get("performance_csv_url", "").strip()
     if not src:
         print("No PERFORMANCE_CSV_URL set; keeping existing data/activities.js.")
         sys.exit(0)
