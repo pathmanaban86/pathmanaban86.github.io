@@ -177,8 +177,16 @@ def load_journals():
                 for s in row.get(k, "").split(";"):
                     if s.strip():
                         by_issn[norm_issn(s)] = row
-            by_name[row["journal"].lower()] = row
+            by_name[norm_name(row["journal"])] = row
     return by_issn, by_name
+
+
+def norm_name(name):
+    s = (name or "").lower().replace("&", " and ")
+    s = re.sub(r"proc(eedings)?\.? of the institution of mechanical engineers|proc\.? imeche", "imeche", s)
+    s = re.sub(r"\b(the|journal|of|j)\b", " ", s)
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    return " ".join(s.split())
 
 
 def h_index(cites):
@@ -234,7 +242,12 @@ def main():
                 j = by_issn[norm_issn(s)]
                 break
         if j is None:
-            j = by_name.get(sname.lower())
+            key = norm_name(sname)
+            j = by_name.get(key)
+            if j is None and key:
+                import difflib
+                close = difflib.get_close_matches(key, by_name.keys(), n=1, cutoff=0.82)
+                j = by_name[close[0]] if close else None
         if j is None and w.get("type") != "book-chapter":
             not_found.append(f"{sname} (ISSN {src.get('issn_l')})")
 

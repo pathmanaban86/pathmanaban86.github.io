@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Convert the 'Performance' sheet of My_Performance.xlsx into data/activities.js.
 
-Usage:
-    pip install openpyxl
+Usage (any one of):
     python scripts/import_activities.py path/to/My_Performance.xlsx
+    python scripts/import_activities.py path/to/Performance.csv
+    python scripts/import_activities.py "https://docs.google.com/spreadsheets/d/e/.../pub?gid=0&single=true&output=csv"
+    PERFORMANCE_CSV_URL=... python scripts/import_activities.py      (what the nightly job does)
 
 Re-run whenever you add rows to the spreadsheet, then commit data/activities.*.
 
@@ -20,7 +22,9 @@ import os
 import re
 import sys
 
-import openpyxl
+import csv
+import io
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -86,6 +90,10 @@ def parse_date(v):
     if isinstance(v, (dt.datetime, dt.date)):
         return v.strftime("%Y-%m-%d"), v.year, v.strftime("%d %b %Y")
     s = clean(v)
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})(?:[ T]00:00:00)?", s)
+    if m:
+        d = dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        return d.isoformat(), d.year, d.strftime("%d %b %Y")
     if not s or re.fullmatch(r"\d+(\.0)?", s) and len(s.split(".")[0]) > 4:  # stray number (e.g. member id)
         return "", None, ""
     y = re.findall(r"(20\d\d)", s)
@@ -112,11 +120,31 @@ def parse_date(v):
     return iso, year, s
 
 
-def main(path):
-    wb = openpyxl.load_workbook(path, data_only=True)
-    ws = wb["Performance"]
+def read_rows(src):
+    """Rows of the Performance sheet (header skipped) from .xlsx, .csv or a published-CSV URL."""
+    if src.lower().startswith("http"):
+        req = urllib.request.Request(src, headers={"User-Agent": "research-dashboard"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            text = r.read().decode("utf-8-sig")
+        return list(csv.reader(io.StringIO(text)))[1:]
+    if src.lower().endswith(".csv"):
+        with open(src, newline="", encoding="utf-8-sig") as f:
+            return list(csv.reader(f))[1:]
+    import openpyxl  # only needed for .xlsx
+    ws = openpyxl.load_workbook(src, data_only=True)["Performance"]
+    return [list(r) for r in ws.iter_rows(min_row=2, values_only=True)]
+
+
+def to_num(v):
+    try:
+        return float(str(v).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def main(src):
     items = []
-    for row in ws.iter_rows(min_row=2, values_only=True):
+    for row in read_rows(src):
         row = list(row) + [None] * 8
         event = clean(row[3])
         if not event or SKIP.search(event):
@@ -127,6 +155,8 @@ def main(path):
             cat = "other"
         iso, year, date_text = parse_date(row[1])
         name, topic, venue, link = clean(row[4]), clean(row[5]), clean(row[6]), clean(row[7])
+        if link and not link.lower().startswith("http"):
+            link = ""   # e.g. a bare file name instead of a shareable link
         doi = ""
         for fld in ("venue", "topic", "name"):
             val = locals()[fld]
@@ -141,7 +171,8 @@ def main(path):
                 if fld == "venue": venue = val
                 elif fld == "topic": topic = val
                 else: name = val
-        days = row[2] if isinstance(row[2], (int, float)) and 0 < row[2] < 400 else None
+        days = to_num(row[2])
+        days = int(days) if days and 0 < days < 400 else None
 
         if cat == "reviewer":
             # Journal name only; never the manuscript title.
@@ -196,6 +227,8 @@ def main(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    main(sys.argv[1])
+    src = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PERFORMANCE_CSV_URL", "").strip()
+    if not src:
+        print("No PERFORMANCE_CSV_URL set; keeping existing data/activities.js.")
+        sys.exit(0)
+    main(src)
