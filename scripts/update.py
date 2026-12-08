@@ -201,11 +201,15 @@ def main():
     log(f"  {len(works)} records")
 
     dois = []
-    with open(os.path.join(DATA, "my_dois.txt"), encoding="utf-8") as f:
-        for line in f:
-            line = line.split("#", 1)[0].strip()
-            if line:
-                dois.append(norm_doi(line))
+    for name in ("my_dois.txt", "sheet_dois.txt"):
+        path = os.path.join(DATA, name)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.split("#", 1)[0].strip()
+                if line:
+                    dois.append(norm_doi(line))
 
     scopus_docs, scopus_metrics = [], None
     if SC_KEY:

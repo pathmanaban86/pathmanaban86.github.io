@@ -55,6 +55,17 @@ def num(v):
 
 def parse(rows):
     """Yield dicts from the sheet. Handles rows that have authors/title and rows that skip them."""
+    head = [str(h).strip().lower() for h in (rows[0] if rows else [])]
+    if "journal / source" in head:   # cleaned layout: read by header name
+        ix = {h: i for i, h in enumerate(head)}
+        for r in rows[1:]:
+            g = lambda k: str(r[ix[k]]).strip() if k in ix and ix[k] < len(r) and r[ix[k]] is not None else ""
+            if not g("journal / source") or re.search(r"book|conference", g("document type"), re.I):
+                continue
+            yield {"journal": g("journal / source"), "impact_factor": g("impact factor") if num(g("impact factor")) is not None else "",
+                   "quartile": g("quartile").upper() if re.fullmatch(r"q[1-4]", g("quartile"), re.I) else "",
+                   "indexing": g("indexing"), "publisher": g("publisher"), "doi": g("doi")}
+        return
     for r in rows:
         r = [str(v).strip() if v is not None else "" for v in list(r)[:11]]
         # find the year cell (first value that is a plausible year)
@@ -82,7 +93,14 @@ def main(src):
         existing = list(csv.DictReader(f))
     by_norm = {norm(r["journal"]): r for r in existing}
     changed, added = 0, 0
-    for s in parse(read_rows(src)):
+    parsed = list(parse(read_rows(src)))
+    dois = sorted({re.sub(r"^https?://(dx\.)?doi\.org/", "", x.get("doi", ""), flags=re.I).lower()
+                   for x in parsed if x.get("doi")})
+    if dois:   # the nightly updater adds these papers even if ORCID/OpenAlex has not linked them yet
+        with open(os.path.join(ROOT, "data", "sheet_dois.txt"), "w", encoding="utf-8") as f:
+            f.write("# Written by import_journals.py from the DOI column of Publication details. Do not edit.\n")
+            f.write("\n".join(dois) + "\n")
+    for s in parsed:
         key = norm(s["journal"])
         match = by_norm.get(key)
         if match is None:

@@ -202,11 +202,12 @@
     return `<h3 id="modal-title">${esc(a.title)}</h3>
       <div><span class="badge">${esc(cat)}</span> ${a.role ? `<span class="badge">${esc(a.role)}</span>` : ""}</div>
       <dl class="kv">
-        ${a.subtitle ? `<dt>${a.category === "patents" ? "Details" : "Topic / programme"}</dt><dd>${esc(a.subtitle)}</dd>` : ""}
+        ${a.subtitle ? `<dt>${a.category === "patents" ? "Application" : "Programme / topic"}</dt><dd>${esc(a.subtitle)}</dd>` : ""}
         ${a.venue ? `<dt>${a.category === "reviewer" ? "Publisher" : "Venue / host"}</dt><dd>${esc(a.venue)}</dd>` : ""}
         <dt>Date</dt><dd>${esc(a.date_text || (a.year ?? "Not recorded"))}</dd>
         ${a.days ? `<dt>Duration</dt><dd>${a.days} day${a.days > 1 ? "s" : ""}</dd>` : ""}
         <dt>Type</dt><dd>${esc(a.event_type || cat)}</dd>
+        ${a.remarks ? `<dt>Notes</dt><dd>${esc(a.remarks)}</dd>` : ""}
       </dl>
       <div class="actions">
         ${a.url ? `<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">${a.url.includes("amazon") ? "View book" : "Open publication"}</a>` : ""}

@@ -132,13 +132,13 @@ def read_rows(src):
         req = urllib.request.Request(src, headers={"User-Agent": "research-dashboard"})
         with urllib.request.urlopen(req, timeout=60) as r:
             text = r.read().decode("utf-8-sig")
-        return list(csv.reader(io.StringIO(text)))[1:]
+        return list(csv.reader(io.StringIO(text)))
     if src.lower().endswith(".csv"):
         with open(src, newline="", encoding="utf-8-sig") as f:
-            return list(csv.reader(f))[1:]
+            return list(csv.reader(f))
     import openpyxl  # only needed for .xlsx
     ws = openpyxl.load_workbook(src, data_only=True)["Performance"]
-    return [list(r) for r in ws.iter_rows(min_row=2, values_only=True)]
+    return [list(r) for r in ws.iter_rows(values_only=True)]
 
 
 def to_num(v):
@@ -148,9 +148,65 @@ def to_num(v):
         return None
 
 
-def main(src):
+# Category names used in the cleaned sheet (column "Category") -> site tab
+NEW_CATEGORY = {
+    "fdp": "fdp", "nptel": "courses", "course": "courses", "short-term course": "courses",
+    "conference": "conferences", "workshop": "workshops", "seminar": "workshops", "webinar": "workshops",
+    "reviewer": "reviewer", "patent": "patents", "book": "books", "book chapter": "books",
+    "membership": "memberships", "organised": "talks", "organized": "talks", "jury": "talks", "invited talk": "talks",
+    "competition": "other", "industrial visit": "other",
+}
+
+
+def date_cell(v):
+    iso, year, text = parse_date(v)
+    return iso, year, text
+
+
+def main_by_header(rows):
+    """Cleaned layout: columns are found by their header names."""
+    head = [clean(h).lower() for h in rows[0]]
+    col = lambda name: head.index(name) if name in head else None
+    c = {k: col(k) for k in ("start date", "end date", "days", "category", "programme / event", "topic / paper title",
+                             "organiser / venue", "role", "certificate link", "doi / url", "remarks")}
+    get = lambda r, k: clean(r[c[k]]) if c[k] is not None and c[k] < len(r) else ""
     items = []
-    for row in read_rows(src):
+    for r in rows[1:]:
+        cat_raw = get(r, "category")
+        cat = NEW_CATEGORY.get(cat_raw.lower())
+        if not cat:
+            if cat_raw and cat_raw.lower() not in ("publication", "proposal"):
+                print("  ! category not mapped to a tab:", cat_raw, file=sys.stderr)
+            continue
+        event, topic = get(r, "programme / event"), get(r, "topic / paper title")
+        if cat in ("reviewer", "patents", "memberships", "other", "talks", "conferences") or not topic:
+            title, subtitle = event or topic, (topic if event else "")
+        else:
+            title, subtitle = topic, event
+        iso, year, text = date_cell(r[c["start date"]] if c["start date"] is not None else "")
+        eiso, _, etext = date_cell(r[c["end date"]] if c["end date"] is not None else "")
+        if etext and etext != text:
+            text = f"{text} – {etext}"
+        days = to_num(get(r, "days"))
+        link, url = get(r, "certificate link"), get(r, "doi / url")
+        items.append({
+            "category": cat, "event_type": cat_raw, "title": title, "subtitle": subtitle,
+            "venue": get(r, "organiser / venue"), "date": iso, "year": year, "date_text": text,
+            "days": int(days) if days and 0 < days < 400 else None, "role": get(r, "role"),
+            "link": link if link.lower().startswith("http") else "", "url": url if url.lower().startswith("http") else "",
+            "remarks": get(r, "remarks"),
+        })
+    return items
+
+
+def main(src):
+    rows = read_rows(src)
+    head = [clean(h).lower() for h in rows[0]] if rows else []
+    if "start date" in head and "category" in head:
+        write(main_by_header(rows))
+        return
+    items = []
+    for row in rows[1:]:
         row = list(row) + [None] * 8
         event = clean(row[3])
         if not event or SKIP.search(event):
@@ -213,6 +269,10 @@ def main(src):
             "role": role, "link": link, "url": doi,
         })
 
+    write(items)
+
+
+def write(items):
     extra_path = os.path.join(DATA, "activities_extra.json")
     if os.path.exists(extra_path):
         with open(extra_path, encoding="utf-8") as f:
