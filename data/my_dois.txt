@@ -1,0 +1,41 @@
+# One DOI per line. Published papers that OpenAlex/ORCID may miss.
+# The nightly updater merges these with your ORCID works (and Scopus, if a key is set).
+# Lines starting with # are ignored. Add a new DOI here whenever a paper is published.
+
+# Agri/food imaging & deep learning
+10.3390/agriengineering8010031
+10.1515/ijfe-2022-0302
+10.1002/jsfa.14331
+10.1007/s11227-026-08226-w
+10.1016/j.atech.2026.101896
+10.1080/13682199.2022.2163536
+10.1016/j.dib.2023.109486
+10.1007/s44187-023-00068-2
+10.1016/j.tifs.2019.10.004
+10.1016/j.jfoodeng.2025.112639
+10.1111/jtxs.70004
+10.11591/ijaas.v9.i4.pp294-301
+10.1016/B978-0-443-32920-3.00022-7
+
+# Industrial vision / defect detection
+10.1007/s44245-026-00308-6
+10.1080/09507116.2025.2563776
+10.4273/ijvss.15.5.20
+10.1109/ITherm55375.2024.10709366
+
+# Thermography / composites / manufacturing
+10.1016/j.measurement.2026.122422
+10.3390/jcs10070333
+10.1177/00219983261444598
+10.1177/09544054261489838
+10.1002/pc.28418
+10.1080/09276440.2023.2260239
+
+# Engines, energy, vehicles, fault diagnosis
+10.1088/2631-8695/ae88c3
+10.1016/j.est.2024.113217
+10.1002/ep.70589
+10.1063/5.0291876
+10.1038/s41598-025-02388-y
+10.1080/13647830.2025.2552850
+10.1016/B978-0-443-33813-7.00011-7

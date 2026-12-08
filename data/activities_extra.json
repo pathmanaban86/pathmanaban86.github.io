@@ -1,0 +1,18 @@
+{
+  "_note": "Activities that are not in My_Performance.xlsx. Same fields as the imported items. category is one of: fdp, courses, conferences, workshops, reviewer, patents, books, memberships, talks, other.",
+  "items": [
+    {
+      "category": "talks",
+      "event_type": "Invited Talk",
+      "title": "AI-enabled thermal management",
+      "subtitle": "Online invited expert talk",
+      "venue": "Electronic Cooling and CFD Simulation Lab, SRM Institute of Science and Technology",
+      "date": "2026-07-10",
+      "year": 2026,
+      "date_text": "10 Jul 2026",
+      "days": 1,
+      "role": "Speaker",
+      "link": ""
+    }
+  ]
+}
