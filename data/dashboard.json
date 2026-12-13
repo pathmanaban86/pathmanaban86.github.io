@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 11:15 UTC",
+ "generated": "2026-12-13 09:09 UTC",
  "profile": {
   "name": "Dr. Pathmanaban Pugazhendi",
   "orcid": "0000-0002-0371-2586",
@@ -8,7 +8,7 @@
  },
  "summary": {
   "publications": 34,
-  "citations": 612,
+  "citations": 615,
   "h_index": 12,
   "i10_index": 14,
   "q1": 16,
@@ -23,7 +23,7 @@
   "2023": 36,
   "2024": 93,
   "2025": 196,
-  "2026": 239
+  "2026": 242
  },
  "publications": [
   {
@@ -710,9 +710,9 @@
    "quartile": "Q2",
    "impact_factor": "3.6",
    "indexing": "ESCI; Scopus",
-   "citations": 78,
+   "citations": 79,
    "citations_by_year": {
-    "2026": 31,
+    "2026": 32,
     "2025": 40,
     "2024": 7
    },
@@ -816,9 +816,9 @@
    "quartile": "Q2",
    "impact_factor": "1.1",
    "indexing": "SCIE; Scopus",
-   "citations": 41,
+   "citations": 42,
    "citations_by_year": {
-    "2026": 8,
+    "2026": 9,
     "2025": 13,
     "2024": 14,
     "2023": 6
@@ -842,9 +842,9 @@
    "quartile": "Q4",
    "impact_factor": "1",
    "indexing": "Scopus",
-   "citations": 5,
+   "citations": 6,
    "citations_by_year": {
-    "2026": 2,
+    "2026": 3,
     "2025": 1,
     "2024": 1,
     "2023": 1
