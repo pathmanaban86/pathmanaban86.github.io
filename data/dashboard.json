@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 09:09 UTC",
+ "generated": "2026-12-14 09:33 UTC",
  "profile": {
   "name": "Dr. Pathmanaban Pugazhendi",
   "orcid": "0000-0002-0371-2586",
@@ -7,12 +7,12 @@
   "openalex_id": "https://openalex.org/A5133955378"
  },
  "summary": {
-  "publications": 34,
-  "citations": 615,
-  "h_index": 12,
+  "publications": 35,
+  "citations": 617,
+  "h_index": 13,
   "i10_index": 14,
-  "q1": 16,
-  "sci_indexed": 19,
+  "q1": 17,
+  "sci_indexed": 20,
   "source": "OpenAlex"
  },
  "scopus_metrics": null,
@@ -23,9 +23,33 @@
   "2023": 36,
   "2024": 93,
   "2025": 196,
-  "2026": 242
+  "2026": 244
  },
  "publications": [
+  {
+   "title": "Thermal imaging of stored products: a systematic review of applications, reporting quality and an illustrative estimate of surface-detection depth",
+   "year": 2026,
+   "date": "2026-12-12",
+   "type": "review",
+   "doi": "10.1016/j.jspr.2026.103358",
+   "journal": "Journal of stored Prodcuts research",
+   "publisher": "Elsevier",
+   "quartile": "Q1",
+   "impact_factor": "3.4",
+   "indexing": "SCIE; Scopus",
+   "citations": 0,
+   "citations_by_year": {},
+   "n_authors": 6,
+   "authors": [
+    "Pathmanaban Pugazhendi",
+    "Sultan Saleem A",
+    "Senthilmurugan R",
+    "Varsha Gajendran",
+    "G. Madasamy Raja",
+    "Gnanavel B.K"
+   ],
+   "open_access": false
+  },
   {
    "title": "Experimental and machine-learning based investigation of second generation juliflora biodiesel blended with dimethyl carbonate and CoCr 2 O 4 nanoparticles in a compression ignition engine",
    "year": 2026,
@@ -534,9 +558,9 @@
    "quartile": "Q1",
    "impact_factor": "5.8",
    "indexing": "SCIE; Scopus",
-   "citations": 12,
+   "citations": 13,
    "citations_by_year": {
-    "2026": 8,
+    "2026": 9,
     "2025": 4
    },
    "n_authors": 4,
@@ -789,9 +813,9 @@
    "quartile": "Q2",
    "impact_factor": "1.6",
    "indexing": "SCIE; Scopus",
-   "citations": 17,
+   "citations": 18,
    "citations_by_year": {
-    "2026": 3,
+    "2026": 4,
     "2025": 5,
     "2024": 6,
     "2023": 3
