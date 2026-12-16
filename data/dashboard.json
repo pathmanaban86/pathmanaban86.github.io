@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15 15:29 UTC",
+ "generated": "2026-12-16 09:32 UTC",
  "profile": {
   "name": "Dr. Pathmanaban Pugazhendi",
   "orcid": "0000-0002-0371-2586",
@@ -8,7 +8,7 @@
  },
  "summary": {
   "publications": 35,
-  "citations": 619,
+  "citations": 620,
   "h_index": 13,
   "i10_index": 14,
   "q1": 17,
@@ -23,7 +23,7 @@
   "2023": 36,
   "2024": 93,
   "2025": 196,
-  "2026": 246
+  "2026": 247
  },
  "publications": [
   {
@@ -479,9 +479,9 @@
    "quartile": "Q3",
    "impact_factor": "1.2",
    "indexing": "ESCI; Scopus",
-   "citations": 7,
+   "citations": 8,
    "citations_by_year": {
-    "2026": 7
+    "2026": 8
    },
    "n_authors": 7,
    "authors": [
