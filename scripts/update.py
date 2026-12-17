@@ -113,6 +113,21 @@ def openalex_by_dois(dois):
     return out
 
 
+def doi_from_title(title):
+    """Find the DOI of one of the author's papers from its title (OpenAlex search; strict match)."""
+    import difflib
+    js = get_json(oa_url("works", search=title[:250], per_page=5, select="doi,title,authorships"))
+    for w in (js or {}).get("results", []):
+        t = (w.get("title") or "").lower()
+        ratio = difflib.SequenceMatcher(None, re.sub(r"\W+", " ", t), re.sub(r"\W+", " ", title.lower())).ratio()
+        mine = any(ORCID in ((a.get("author") or {}).get("orcid") or "") or
+                   re.search(r"pathmanab|pugazhendi", (a.get("author") or {}).get("display_name") or "", re.I)
+                   for a in w.get("authorships", []))
+        if ratio >= 0.9 and mine and w.get("doi"):
+            return norm_doi(w["doi"])
+    return None
+
+
 def openalex_author():
     return get_json(oa_url(f"authors/orcid:{ORCID}"))
 
@@ -210,6 +225,18 @@ def main():
                 line = line.split("#", 1)[0].strip()
                 if line:
                     dois.append(norm_doi(line))
+
+    tpath = os.path.join(DATA, "performance_titles.txt")
+    if os.path.exists(tpath):
+        with open(tpath, encoding="utf-8") as f:
+            titles = [l.strip() for l in f if l.strip() and not l.startswith("#")]
+        if titles:
+            log(f"OpenAlex: looking up {len(titles)} paper titles from the sheet ...")
+        for t in titles:
+            d = doi_from_title(t)
+            if d:
+                dois.append(d)
+                log(f"  found {d} for: {t[:60]}")
 
     scopus_docs, scopus_metrics = [], None
     if SC_KEY:

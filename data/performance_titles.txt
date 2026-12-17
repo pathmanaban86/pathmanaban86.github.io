@@ -1,0 +1,30 @@
+# Paper titles in the Performance tab that have no DOI; update.py looks them up. Do not edit.
+Modelling and Analysis of Wheel Used in Light Commercial Vehicle
+Experimental Analysis of Surface Roughness and Tool Wear in Machining Process of Glass Fiber Reinforced Plastic Composites
+Six Sigma Methodologies for Increasing the First Pass Rate of Engines in Manufacturing
+Testing of Coconut Shell Reinforced Brake PADS
+Recent application of imaging techniques for fruit quality assessment
+Application of thermal imaging for detecting cold air leak location in cold storage
+Guava fruit (Psidium guajava) damage and disease detection using deep convolutional neural networks and thermal imaging
+Analysis of Mango fruit surface temperature using thermal imaging and Deep learning
+Comprehensive guava fruit data set: Digital and thermal images for analysis and classification
+Advancing post-harvest fruit handling through AI-based thermal imaging: applications, challenges, and future trends
+Tyre defect detection using deep learning technique
+Integrating machine learning and response surface methodology for analyzing anisotropic mechanical properties of biocomposites
+Optimized machine learning with hyperparameter tuningand response surface methodology for predictingtribological performance in bio-composite materials
+Optimizing electric bike battery management: Machine learning predictions of LiFePO4 temperature under varied conditions
+Robust Pothole Detection in Adverse Weather Conditions using Thermal Imaging and Image Processing
+Urbanization and AI: Building Smarter, Sustainable Cities
+Predicting Color Development and Texture Changes in Tomatoes Treated With Hot Water and Exposed to High-Temperature Ethylene Using Support Vector Regression
+Bread contamination detection using deep learning and thermal imaging
+YOLOv11n for precision agriculture: lightweight and efficient detection of guava defects across diverse conditions
+Case studies illustrating the importance of disruptive technologies in the automotive sector
+investigation of machine learning application in ethanol water fuel blends
+Lightweight deep learning models for visual weld defect inspection: balancing speed and accuracy with YOLO architectures
+Machine learning predictions for enhancing engine performance and emission using aluminum oxide nano additives in castor biodiesel
+AI-Assisted Research: From Data to Publication Without Coding: A Visual Guide for Core Engineering Researchers
+Comprehensive_Benchmarking_of_YOLO_Architectures_for_Real-Time_Agricultural_Object_Detection_A_Case_Study_in_Citrus_Fruit_Recognition
+Thermal imaging of stored products: a systematic review of applications, reporting quality and an illustrative estimate of surface-detection depth
+Agentic Digital Twins for Agricultural Robotics: Current Evidence and a Research Agenda for Agentic Agricultural Operation
+Bench-Test Accuracy of Low-Power ECG Processing: Error-Feedback Approximate Filtering, Integer Lifting Compression and Commercial Smartwatches Assessed with IEC 60601-2-25 Simulator Signals
+Drivetrain layout, energy consumption and data provenance in production battery electric vehicles: a market-scale empirical benchmark of European models

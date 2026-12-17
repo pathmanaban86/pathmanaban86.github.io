@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17 10:14 UTC",
+ "generated": "2026-12-17 10:23 UTC",
  "profile": {
   "name": "Dr. Pathmanaban Pugazhendi",
   "orcid": "0000-0002-0371-2586",
@@ -7,8 +7,8 @@
   "openalex_id": "https://openalex.org/A5133955378"
  },
  "summary": {
-  "publications": 36,
-  "citations": 621,
+  "publications": 37,
+  "citations": 624,
   "h_index": 13,
   "i10_index": 14,
   "q1": 18,
@@ -19,9 +19,9 @@
  "citations_by_year": {
   "2020": 17,
   "2021": 13,
-  "2022": 18,
-  "2023": 36,
-  "2024": 92,
+  "2022": 19,
+  "2023": 37,
+  "2024": 93,
   "2025": 196,
   "2026": 249
  },
@@ -930,6 +930,29 @@
     "Shanmuga Sundaram Anandan"
    ],
    "open_access": false
+  },
+  {
+   "title": "Six Sigma Methodologies for Increasing the First Pass Rate of Engines in Manufacturing",
+   "year": 2019,
+   "date": "2019-08-17",
+   "type": "article",
+   "doi": "10.24321/2582.3280.201904",
+   "journal": "Journal of Advanced Research in Quality Control & Management",
+   "publisher": "Advanced Research Publications",
+   "quartile": "",
+   "impact_factor": "",
+   "indexing": "",
+   "citations": 3,
+   "citations_by_year": {
+    "2024": 1,
+    "2023": 1,
+    "2022": 1
+   },
+   "n_authors": 1,
+   "authors": [
+    "P. Pathmanaban"
+   ],
+   "open_access": true
   }
  ]
 }

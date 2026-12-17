@@ -206,14 +206,19 @@ def main(src):
         write(main_by_header(rows))
         return
     items = []
-    dois = set()
+    dois, titles = set(), []
     for row in rows[1:]:
         row = list(row) + [None] * 8
         event = clean(row[3])
-        if re.search(r"publication|book", event, re.I):   # collect DOIs of papers typed in the sheet
+        if re.search(r"publication|book", event, re.I):   # collect DOIs (or titles) of papers typed in the sheet
+            found = False
             for cell in row[4:8]:
                 for m in re.finditer(r"10\.\d{4,9}/[^\s,;\"]+", str(cell or "")):
                     dois.add(m.group(0).rstrip(".").lower())
+                    found = True
+            title = re.sub(r"\s+", " ", str(row[5] or "")).strip()
+            if not found and len(title) > 20:
+                titles.append(title)
         if not event or SKIP.search(event):
             continue
         cat = CATEGORY.get(event.lower())
@@ -274,6 +279,9 @@ def main(src):
             "role": role, "link": link, "url": doi,
         })
 
+    with open(os.path.join(DATA, "performance_titles.txt"), "w", encoding="utf-8") as f:
+        f.write("# Paper titles in the Performance tab that have no DOI; update.py looks them up. Do not edit.\n")
+        f.write("\n".join(titles) + ("\n" if titles else ""))
     if dois:
         with open(os.path.join(DATA, "performance_dois.txt"), "w", encoding="utf-8") as f:
             f.write("# Written by import_activities.py from DOIs in the Performance tab. Do not edit.\n")
