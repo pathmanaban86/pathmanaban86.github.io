@@ -201,7 +201,7 @@ def main():
     log(f"  {len(works)} records")
 
     dois = []
-    for name in ("my_dois.txt", "sheet_dois.txt"):
+    for name in ("my_dois.txt", "sheet_dois.txt", "performance_dois.txt"):
         path = os.path.join(DATA, name)
         if not os.path.exists(path):
             continue
