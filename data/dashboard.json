@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17 10:23 UTC",
+ "generated": "2026-12-17 10:25 UTC",
  "profile": {
   "name": "Dr. Pathmanaban Pugazhendi",
   "orcid": "0000-0002-0371-2586",
@@ -11,8 +11,8 @@
   "citations": 624,
   "h_index": 13,
   "i10_index": 14,
-  "q1": 18,
-  "sci_indexed": 20,
+  "q1": 17,
+  "sci_indexed": 21,
   "source": "OpenAlex"
  },
  "scopus_metrics": null,
@@ -350,9 +350,9 @@
    "doi": "10.3390/agriengineering8010031",
    "journal": "AgriEngineering",
    "publisher": "MDPI",
-   "quartile": "Q1",
-   "impact_factor": "3.1",
-   "indexing": "ESCI; Scopus",
+   "quartile": "Q2",
+   "impact_factor": "4.4",
+   "indexing": "SCIE; Scopus",
    "citations": 6,
    "citations_by_year": {
     "2026": 6
