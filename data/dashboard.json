@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17 01:49 UTC",
+ "generated": "2026-12-17 10:07 UTC",
  "profile": {
   "name": "Dr. Pathmanaban Pugazhendi",
   "orcid": "0000-0002-0371-2586",
@@ -7,11 +7,11 @@
   "openalex_id": "https://openalex.org/A5133955378"
  },
  "summary": {
-  "publications": 35,
-  "citations": 620,
+  "publications": 36,
+  "citations": 621,
   "h_index": 13,
   "i10_index": 14,
-  "q1": 17,
+  "q1": 18,
   "sci_indexed": 20,
   "source": "OpenAlex"
  },
@@ -21,9 +21,9 @@
   "2021": 13,
   "2022": 18,
   "2023": 36,
-  "2024": 93,
+  "2024": 92,
   "2025": 196,
-  "2026": 247
+  "2026": 249
  },
  "publications": [
   {
@@ -49,6 +49,26 @@
     "Gnanavel B.K"
    ],
    "open_access": false
+  },
+  {
+   "title": "Agentic Digital Twins for Agricultural Robotics: Current Evidence and a Research Agenda for Agentic Agricultural Operation",
+   "year": 2026,
+   "date": "2026-12-01",
+   "type": "article",
+   "doi": "10.1016/j.atech.2026.102847",
+   "journal": "Smart Agricultural Technology",
+   "publisher": "Elsevier",
+   "quartile": "Q1",
+   "impact_factor": "7.1",
+   "indexing": "ESCI; Scopus",
+   "citations": 0,
+   "citations_by_year": {},
+   "n_authors": 2,
+   "authors": [
+    "Ranjan Sapkota",
+    "Pathmanaban Pugazhendi"
+   ],
+   "open_access": true
   },
   {
    "title": "Experimental and machine-learning based investigation of second generation juliflora biodiesel blended with dimethyl carbonate and CoCr 2 O 4 nanoparticles in a compression ignition engine",
@@ -282,9 +302,9 @@
    "quartile": "Q1",
    "impact_factor": "7.1",
    "indexing": "ESCI; Scopus",
-   "citations": 19,
+   "citations": 20,
    "citations_by_year": {
-    "2026": 19
+    "2026": 20
    },
    "n_authors": 7,
    "authors": [
@@ -333,9 +353,9 @@
    "quartile": "Q1",
    "impact_factor": "3.1",
    "indexing": "ESCI; Scopus",
-   "citations": 5,
+   "citations": 6,
    "citations_by_year": {
-    "2026": 5
+    "2026": 6
    },
    "n_authors": 4,
    "authors": [
@@ -840,11 +860,11 @@
    "quartile": "Q2",
    "impact_factor": "1.1",
    "indexing": "SCIE; Scopus",
-   "citations": 42,
+   "citations": 41,
    "citations_by_year": {
     "2026": 9,
     "2025": 13,
-    "2024": 14,
+    "2024": 13,
     "2023": 6
    },
    "n_authors": 3,
