@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "items": [
   {
    "category": "reviewer",
@@ -110,7 +110,7 @@
    "date_text": "24 Nov 2026",
    "days": null,
    "role": "",
-   "link": "",
+   "link": "https://drive.google.com/file/d/1O6AHFl7sjZovD34C6ZZ7nkCytdpE7_8f/view?usp=sharing",
    "url": ""
   },
   {
@@ -138,7 +138,7 @@
    "date_text": "04 Nov 2026",
    "days": null,
    "role": "",
-   "link": "",
+   "link": "https://drive.google.com/file/d/1jWsBbNFw6_8ctskaQDPMnFpNQDQel_wA/view?usp=sharing",
    "url": ""
   },
   {
@@ -265,6 +265,20 @@
    "role": "",
    "link": "https://www.amazon.in/dp/B0GK9WM24C",
    "url": "https://www.amazon.in/dp/B0GK9WM24C"
+  },
+  {
+   "category": "patents",
+   "event_type": "Patent",
+   "title": "Automatic Flame Suppression System for Four Wheeler Passenger Vehicles",
+   "subtitle": "Application No.202541116596 A",
+   "venue": "",
+   "date": "2026-01-23",
+   "year": 2026,
+   "date_text": "23 Jan 2026",
+   "days": null,
+   "role": "",
+   "link": "https://drive.google.com/file/d/1q36EdIJMEwT9QCehW1zVqv41R2-FOVOB/view?usp=sharing",
+   "url": ""
   },
   {
    "category": "reviewer",
