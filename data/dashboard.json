@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 00:39 UTC",
+ "generated": "2026-12-19 23:55 UTC",
  "profile": {
   "name": "Dr. Pathmanaban Pugazhendi",
   "orcid": "0000-0002-0371-2586",
@@ -8,7 +8,7 @@
  },
  "summary": {
   "publications": 37,
-  "citations": 626,
+  "citations": 632,
   "h_index": 13,
   "i10_index": 14,
   "q1": 17,
@@ -22,10 +22,30 @@
   "2022": 19,
   "2023": 37,
   "2024": 93,
-  "2025": 196,
-  "2026": 251
+  "2025": 201,
+  "2026": 252
  },
  "publications": [
+  {
+   "title": "Agentic digital twins for agricultural robotics: Current evidence and a research agenda for agentic agricultural operation",
+   "year": 2026,
+   "date": "2026-12-16",
+   "type": "article",
+   "doi": "10.1016/j.atech.2026.102847",
+   "journal": "Smart Agricultural Technology",
+   "publisher": "Elsevier",
+   "quartile": "Q1",
+   "impact_factor": "7.1",
+   "indexing": "ESCI; Scopus",
+   "citations": 0,
+   "citations_by_year": {},
+   "n_authors": 2,
+   "authors": [
+    "Ranjan Sapkota",
+    "Pathmanaban Pugazhendi"
+   ],
+   "open_access": true
+  },
   {
    "title": "Thermal imaging of stored products: a systematic review of applications, reporting quality and an illustrative estimate of surface-detection depth",
    "year": 2026,
@@ -49,26 +69,6 @@
     "Gnanavel B.K"
    ],
    "open_access": false
-  },
-  {
-   "title": "Agentic Digital Twins for Agricultural Robotics: Current Evidence and a Research Agenda for Agentic Agricultural Operation",
-   "year": 2026,
-   "date": "2026-12-01",
-   "type": "article",
-   "doi": "10.1016/j.atech.2026.102847",
-   "journal": "Smart Agricultural Technology",
-   "publisher": "Elsevier",
-   "quartile": "Q1",
-   "impact_factor": "7.1",
-   "indexing": "ESCI; Scopus",
-   "citations": 0,
-   "citations_by_year": {},
-   "n_authors": 2,
-   "authors": [
-    "Ranjan Sapkota",
-    "Pathmanaban Pugazhendi"
-   ],
-   "open_access": true
   },
   {
    "title": "Experimental and machine-learning based investigation of second generation juliflora biodiesel blended with dimethyl carbonate and CoCr 2 O 4 nanoparticles in a compression ignition engine",
@@ -203,9 +203,9 @@
    "quartile": "Q2",
    "impact_factor": "2.6",
    "indexing": "SCIE; Scopus",
-   "citations": 4,
+   "citations": 5,
    "citations_by_year": {
-    "2026": 4
+    "2026": 5
    },
    "n_authors": 7,
    "authors": [
@@ -702,10 +702,10 @@
    "quartile": "Q1",
    "impact_factor": "4.9",
    "indexing": "SCIE; Scopus",
-   "citations": 67,
+   "citations": 68,
    "citations_by_year": {
     "2026": 27,
-    "2025": 30,
+    "2025": 31,
     "2024": 10
    },
    "n_authors": 4,
@@ -754,10 +754,10 @@
    "quartile": "Q2",
    "impact_factor": "3.6",
    "indexing": "ESCI; Scopus",
-   "citations": 79,
+   "citations": 81,
    "citations_by_year": {
     "2026": 32,
-    "2025": 40,
+    "2025": 42,
     "2024": 7
    },
    "n_authors": 4,
@@ -833,10 +833,10 @@
    "quartile": "Q2",
    "impact_factor": "1.6",
    "indexing": "SCIE; Scopus",
-   "citations": 18,
+   "citations": 19,
    "citations_by_year": {
     "2026": 4,
-    "2025": 5,
+    "2025": 6,
     "2024": 6,
     "2023": 3
    },
@@ -860,10 +860,10 @@
    "quartile": "Q2",
    "impact_factor": "1.1",
    "indexing": "SCIE; Scopus",
-   "citations": 41,
+   "citations": 42,
    "citations_by_year": {
     "2026": 9,
-    "2025": 13,
+    "2025": 14,
     "2024": 13,
     "2023": 6
    },
