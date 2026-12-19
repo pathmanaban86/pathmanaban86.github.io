@@ -24,7 +24,5 @@ Lightweight deep learning models for visual weld defect inspection: balancing sp
 Machine learning predictions for enhancing engine performance and emission using aluminum oxide nano additives in castor biodiesel
 AI-Assisted Research: From Data to Publication Without Coding: A Visual Guide for Core Engineering Researchers
 Comprehensive_Benchmarking_of_YOLO_Architectures_for_Real-Time_Agricultural_Object_Detection_A_Case_Study_in_Citrus_Fruit_Recognition
-Thermal imaging of stored products: a systematic review of applications, reporting quality and an illustrative estimate of surface-detection depth
-Agentic Digital Twins for Agricultural Robotics: Current Evidence and a Research Agenda for Agentic Agricultural Operation
 Bench-Test Accuracy of Low-Power ECG Processing: Error-Feedback Approximate Filtering, Integer Lifting Compression and Commercial Smartwatches Assessed with IEC 60601-2-25 Simulator Signals
 Drivetrain layout, energy consumption and data provenance in production battery electric vehicles: a market-scale empirical benchmark of European models
