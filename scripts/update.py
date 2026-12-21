@@ -4,7 +4,8 @@
 Collects PUBLISHED works only (journal articles, reviews, conference papers,
 book chapters) from:
   1. OpenAlex, by ORCID                      (always; free)
-  2. data/my_dois.txt, looked up in OpenAlex (always; free)
+  2. data/my_dois.txt, looked up in OpenAlex (always; free); DOIs that OpenAlex
+     has not indexed yet (new papers, often for a week or two) come from Crossref
   3. Scopus Search + Author Retrieval        (only if SCOPUS_API_KEY is set)
 
 Joins each paper's journal to data/journals.csv (quartile, impact factor,
@@ -111,6 +112,52 @@ def openalex_by_dois(dois):
             if w:
                 out.append(w)
     return out
+
+
+CROSSREF_TYPES = {"journal-article": "article", "proceedings-article": "conference-paper", "book-chapter": "book-chapter"}
+
+
+def crossref_work(doi):
+    """Build an OpenAlex-shaped record from Crossref, for a DOI that OpenAlex has not indexed yet.
+    Once OpenAlex indexes the paper, its own record is used instead."""
+    js = get_json("https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="/"))
+    m = (js or {}).get("message") or {}
+    typ = CROSSREF_TYPES.get(m.get("type"))
+    if not m or not typ:
+        return None
+    parts = None
+    for k in ("published-online", "published-print", "issued"):
+        dp = ((m.get(k) or {}).get("date-parts") or [[None]])[0]
+        if dp and dp[0]:
+            parts = dp
+            break
+    parts = (parts or []) + [None, None, None]
+    year = parts[0]
+    date = f"{parts[0]:04d}-{parts[1] or 1:02d}-{parts[2] or 1:02d}" if year else None
+    clean = lambda t: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t or "")).replace("\u2010", "-").strip()
+    issns = [i.get("value") for i in m.get("issn-type", []) if i.get("value")] or m.get("ISSN", [])
+    authors = [{"author": {"display_name": clean(" ".join(x for x in (a.get("given"), a.get("family")) if x) or a.get("name", ""))}}
+               for a in m.get("author", [])]
+    is_oa = any("creativecommons.org" in (l.get("URL") or "") for l in m.get("license", []))
+    return {
+        "doi": "https://doi.org/" + doi,
+        "title": clean((m.get("title") or [""])[0]),
+        "publication_year": year,
+        "publication_date": date,
+        "type": typ,
+        "cited_by_count": m.get("is-referenced-by-count", 0) or 0,
+        "counts_by_year": [],
+        "authorships": authors,
+        "primary_location": {
+            "is_oa": is_oa,
+            "source": {
+                "display_name": clean((m.get("container-title") or [""])[0]),
+                "issn_l": issns[0] if issns else None,
+                "issn": issns,
+                "host_organization_name": m.get("publisher", ""),
+            },
+        },
+    }
 
 
 def doi_from_title(title):
@@ -251,6 +298,13 @@ def main():
     if missing:
         log(f"OpenAlex: looking up {len(missing)} extra DOIs ...")
         works += openalex_by_dois(missing)
+        got = {norm_doi(w.get("doi")) for w in works}
+        for d in missing:
+            if d not in got and not EXCLUDED_SOURCES.search(d):
+                w = crossref_work(d)
+                if w:
+                    works.append(w)
+                    log(f"  {d}: not in OpenAlex yet, taken from Crossref")
 
     scopus_cites = {d["doi"]: d["citations"] for d in scopus_docs if d["doi"]}
     by_issn, by_name = load_journals()
