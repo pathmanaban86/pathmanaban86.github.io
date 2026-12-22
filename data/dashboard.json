@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21 00:29 UTC",
+ "generated": "2026-12-22 02:06 UTC",
  "profile": {
   "name": "Dr. Pathmanaban Pugazhendi",
   "orcid": "0000-0002-0371-2586",
@@ -7,12 +7,12 @@
   "openalex_id": "https://openalex.org/A5133955378"
  },
  "summary": {
-  "publications": 37,
+  "publications": 39,
   "citations": 632,
   "h_index": 13,
   "i10_index": 14,
-  "q1": 17,
-  "sci_indexed": 21,
+  "q1": 18,
+  "sci_indexed": 23,
   "source": "OpenAlex"
  },
  "scopus_metrics": null,
@@ -26,6 +26,52 @@
   "2026": 252
  },
  "publications": [
+  {
+   "title": "A Dual-Head Network With Explicit Health Screening for Interpretable Pomegranate Disease Diagnosis",
+   "year": 2026,
+   "date": "2026-12-20",
+   "type": "article",
+   "doi": "10.1155/int/1196560",
+   "journal": "International Journal of Intelligent Systems",
+   "publisher": "Wiley",
+   "quartile": "Q1",
+   "impact_factor": "4.8",
+   "indexing": "SCIE; Scopus",
+   "citations": 0,
+   "citations_by_year": {},
+   "n_authors": 6,
+   "authors": [
+    "Pathmanaban Pugazhendi",
+    "Saravanakumar Sengottaiyan",
+    "Anuradha Panneerselvam",
+    "Vasanthakumari Ondimuthu",
+    "Madasamy Raja Ganapathy",
+    "Thiyagarajan Perumal"
+   ],
+   "open_access": true
+  },
+  {
+   "title": "ST Segment Accuracy of Smartwatches and Low-Power ECG Processing Assessed with IEC 60601-2-25 Simulator Signals",
+   "year": 2026,
+   "date": "2026-12-19",
+   "type": "article",
+   "doi": "10.3390/bioengineering13121595",
+   "journal": "AgriEngineering",
+   "publisher": "MDPI",
+   "quartile": "Q2",
+   "impact_factor": "4.4",
+   "indexing": "SCIE; Scopus",
+   "citations": 0,
+   "citations_by_year": {},
+   "n_authors": 4,
+   "authors": [
+    "Annie Bessant Y. R.",
+    "Vanaja S.",
+    "Pathmanaban Pugazhendi",
+    "Gopinath Dhamodaran"
+   ],
+   "open_access": true
+  },
   {
    "title": "Agentic digital twins for agricultural robotics: Current evidence and a research agenda for agentic agricultural operation",
    "year": 2026,
