@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 01:28 UTC",
+ "generated": "2026-12-24 01:33 UTC",
  "profile": {
   "name": "Dr. Pathmanaban Pugazhendi",
   "orcid": "0000-0002-0371-2586",
@@ -8,7 +8,7 @@
  },
  "summary": {
   "publications": 39,
-  "citations": 633,
+  "citations": 635,
   "h_index": 13,
   "i10_index": 14,
   "q1": 18,
@@ -23,7 +23,7 @@
   "2023": 37,
   "2024": 93,
   "2025": 201,
-  "2026": 253
+  "2026": 255
  },
  "publications": [
   {
@@ -103,9 +103,9 @@
    "quartile": "Q2",
    "impact_factor": "1.9",
    "indexing": "SCIE; Scopus",
-   "citations": 1,
+   "citations": 2,
    "citations_by_year": {
-    "2026": 1
+    "2026": 2
    },
    "n_authors": 7,
    "authors": [
@@ -158,7 +158,7 @@
    "n_authors": 3,
    "authors": [
     "Pathmanaban Pugazhendi",
-    "Chetan Badgujar",
+    "Chetan M. Badgujar",
     "G. Madasamy Raja"
    ],
    "open_access": false
@@ -225,9 +225,9 @@
    "quartile": "Q2",
    "impact_factor": "2.6",
    "indexing": "SCIE; Scopus",
-   "citations": 5,
+   "citations": 6,
    "citations_by_year": {
-    "2026": 5
+    "2026": 6
    },
    "n_authors": 7,
    "authors": [
@@ -331,7 +331,7 @@
    "n_authors": 7,
    "authors": [
     "Pathmanaban Pugazhendi",
-    "Chetan Badgujar",
+    "Chetan M. Badgujar",
     "Ranjan Sapkota",
     "Rajveer Dhillon",
     "Rajesh S",
@@ -382,7 +382,7 @@
    "n_authors": 4,
    "authors": [
     "Pathmanaban Pugazhendi",
-    "Chetan Badgujar",
+    "Chetan M. Badgujar",
     "G. Madasamy Raja",
     "Manikandan Arumugam"
    ],
