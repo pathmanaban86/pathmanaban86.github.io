@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 01:33 UTC",
+ "generated": "2026-12-25 01:30 UTC",
  "profile": {
   "name": "Dr. Pathmanaban Pugazhendi",
   "orcid": "0000-0002-0371-2586",
@@ -7,8 +7,8 @@
   "openalex_id": "https://openalex.org/A5133955378"
  },
  "summary": {
-  "publications": 39,
-  "citations": 635,
+  "publications": 38,
+  "citations": 633,
   "h_index": 13,
   "i10_index": 14,
   "q1": 18,
@@ -19,11 +19,11 @@
  "citations_by_year": {
   "2020": 17,
   "2021": 13,
-  "2022": 19,
-  "2023": 37,
-  "2024": 93,
+  "2022": 18,
+  "2023": 36,
+  "2024": 92,
   "2025": 201,
-  "2026": 255
+  "2026": 256
  },
  "publications": [
   {
@@ -375,9 +375,9 @@
    "quartile": "Q2",
    "impact_factor": "4.4",
    "indexing": "SCIE; Scopus",
-   "citations": 7,
+   "citations": 8,
    "citations_by_year": {
-    "2026": 7
+    "2026": 8
    },
    "n_authors": 4,
    "authors": [
@@ -976,33 +976,6 @@
     "Shanmuga Sundaram Anandan"
    ],
    "open_access": false
-  },
-  {
-   "title": "Six Sigma Methodologies for Increasing the First Pass Rate of Engines in Manufacturing",
-   "year": 2019,
-   "date": "2019-08-17",
-   "type": "article",
-   "doi": "10.24321/2582.3280.201904",
-   "journal": "Journal of Advanced Research in Quality Control & Management",
-   "publisher": "Advanced Research Publications",
-   "quartile": "",
-   "impact_factor": "",
-   "indexing": "",
-   "citations": 3,
-   "citations_by_year": {
-    "2024": 1,
-    "2023": 1,
-    "2022": 1
-   },
-   "n_authors": 5,
-   "authors": [
-    "P. Pathmanaban",
-    "B Naresh",
-    "S Shankar Ganesh",
-    "B Deepark",
-    "R Nobel Narayanan"
-   ],
-   "open_access": true
   }
  ]
 }
